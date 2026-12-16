@@ -14,6 +14,7 @@ import {
   FaLock,
   FaKey,
 } from "react-icons/fa6";
+import SocialLogin from "./components/SocialLogin";
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4090";
 
@@ -279,7 +280,7 @@ export default function AdminLoginPage() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="mrabdullahamjid33@gmail.com"
+                placeholder="admin@example.com"
                 className="h-12 w-full rounded-xl border border-[#ececf1] px-4 text-base outline-none focus:border-[#1b4a9c] transition-colors"
               />
             </div>
@@ -348,15 +349,7 @@ export default function AdminLoginPage() {
             </button>
           </form>
 
-          {/* Seeded Credentials Helper */}
-          <div className="mt-6 rounded-xl bg-[#eef3fb] border border-[#dde6f5] p-3.5 text-xs text-[#71717a] leading-relaxed">
-            <span className="font-semibold text-[#18181b] block mb-1">
-              Designated Operator Credentials:
-            </span>
-            Email: <code className="text-[#1b4a9c] font-bold">mrabdullahamjid33@gmail.com</code>
-            <br />
-            Password: <code className="text-[#1b4a9c] font-bold">system123!</code>
-          </div>
+          <SocialLogin onError={setError} />
         </div>
       </div>
 
@@ -421,7 +414,7 @@ export default function AdminLoginPage() {
                     required
                     value={forgotEmail}
                     onChange={(e) => setForgotEmail(e.target.value)}
-                    placeholder="mrabdullahamjid33@gmail.com"
+                    placeholder="admin@example.com"
                     className="h-12 w-full rounded-xl border border-[#ececf1] px-4 text-base outline-none focus:border-[#1b4a9c]"
                   />
                 </div>
